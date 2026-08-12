@@ -1,0 +1,9 @@
+/.idea
+/.ideas
+/node_modules
+/packages
+/public
+/vendor
+*.map
+*.zip
+.DS_Store
