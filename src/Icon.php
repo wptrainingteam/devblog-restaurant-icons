@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace DevBlog\RestaurantIcons;
 
 /**
- * Enum of icons registered with and used throughout the plugin.
+ * Enum of icons registered with and used throughout the plugin. Each case
+ * represents a single SVG icon shipped with the plugin. The case's backed
+ * string value doubles as both the icon's file name (without the `.svg`
+ * extension) and the suffix used to build its registration handle. See
+ * {@see self::handle()} and {@see self::filePath()}.
  */
 enum Icon: string
 {
@@ -24,17 +28,25 @@ enum Icon: string
 	case Tapas       = 'tapas';
 
 	/**
-	 * Collection namespace for all registered icons.
+	 * Collection namespace for all registered icons. Used as the prefix for
+	 * each icon's registration handle and as the name under which the icon
+	 * collection itself is registered.
+	 *
+	 * @var string
 	 */
 	public const COLLECTION = 'devblog-restaurant';
 
 	/**
-	 * Path to the icons folder relative to the theme root.
+	 * Absolute path to the icon folder where the SVGs are stored.
+	 *
+	 * @var string
 	 */
 	private const ICONS_PATH = PLUGIN_DIR . '/public/icon';
 
 	/**
-	 * Returns the icon's translated label.
+	 * Returns the icon's translated label. Used as the human-readable name
+	 * shown for the icon wherever WordPress displays registered icons
+	 * (e.g., the icon picker).
 	 */
 	public function label(): string
 	{
@@ -57,6 +69,9 @@ enum Icon: string
 
 	/**
 	 * Returns the icon's full name with the namespace for registration.
+	 * Combines {@see self::COLLECTION} with the case's value (e.g.,
+	 * `devblog-restaurant/bakery`) to form the handle WordPress uses to
+	 * identify the icon when registered via `wp_register_icon()`.
 	 */
 	public function handle(): string
 	{
@@ -64,7 +79,9 @@ enum Icon: string
 	}
 
 	/**
-	 * Returns the absolute file path to the icon's SVG file.
+	 * Returns the absolute file path to the icon's SVG file. Combines
+	 * {@see self::ICONS_PATH} with the case's value to locate the
+	 * icon's SVG source file on disk.
 	 */
 	public function filePath(): string
 	{

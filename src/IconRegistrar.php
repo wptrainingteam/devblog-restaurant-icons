@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace DevBlog\RestaurantIcons;
 
 /**
- * Handles registering icons with WordPress.
+ * Wires the plugin's {@see Icon} cases into WordPress's icon registry by
+ * hooking {@see self::register()} onto the `init` action.
  */
 final class IconRegistrar
 {
 	/**
-	 * Adds actions and filters.
+	 * Entry point for the class. Call once during plugin bootstrap to hook
+	 * icon registration into WordPress's `init` action.
 	 */
 	public function boot(): void
 	{
@@ -18,7 +20,9 @@ final class IconRegistrar
 	}
 
 	/**
-	 * Registers custom icons with the WordPress icon registry.
+	 * Registers the icon collection via `wp_register_icon_collection()`,
+	 * then registers every case of {@see Icon} within it via
+	 * `wp_register_icon()`, using each icon's handle, label, and file path.
 	 */
 	private function register(): void
 	{
