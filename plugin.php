@@ -29,4 +29,6 @@ require_once PLUGIN_DIR . '/src/Icon.php';
 require_once PLUGIN_DIR . '/src/IconRegistrar.php';
 
 # Bootstrap services.
-(new IconRegistrar())->boot();
+add_action('plugins_loaded', static function (): void {
+	(new IconRegistrar())->boot();
+});
